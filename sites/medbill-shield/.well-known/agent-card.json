@@ -1,0 +1,32 @@
+{
+  "name": "MedBill Shield",
+  "description": "Privacy-first medical bill, NCCI unbundling, and 45 CFR § 149 No Surprises Act auditor keeping PHI locked in browser-local sly_data.",
+  "url": "https://medbill-shield-oaw.pages.dev/",
+  "version": "1.0.0",
+  "protocolVersion": "0.2.5",
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "skills": [
+    {
+      "id": "audit_anonymized_cpt_lines",
+      "name": "Anonymized CPT Medical Bill Audit",
+      "description": "Audits anonymized CPT/HCPCS line items against CMS benchmarks, NCCI unbundling, and duplicate lines."
+    },
+    {
+      "id": "redact_patient_pii",
+      "name": "Client-Side PHI Redactor",
+      "description": "Quarantines patient identifiers locally in sly_data while preserving clinical codes."
+    }
+  ]
+}

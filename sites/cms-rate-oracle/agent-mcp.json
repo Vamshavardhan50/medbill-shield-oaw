@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "cms_rate_oracle",
+  "front_man": "oracle_concierge",
+  "available": false,
+  "reason": "This is a static bundle; cross-site calls use the CORS-enabled action bridge."
+}

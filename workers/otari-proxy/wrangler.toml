@@ -1,0 +1,17 @@
+name = "medbill-shield-publisher-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Comma-separated exact origins allowed to call this CORS proxy (set to your Cloudflare Pages URLs before deploy):
+ALLOWED_ORIGINS = "https://medbill-shield.pages.dev,https://cms-rate-oracle.pages.dev,http://127.0.0.1:8080,http://localhost:8081"
+UPSTREAM_ROUTER_URL = "https://api.otari.ai/api/v1"
+ALLOWED_MODELS = "alibaba/qwen3.8-flash,qwen3.8-flash,gpt-4o-mini"
+IP_RPM_LIMIT = "20"
+MAX_TOKENS_CAP = "1400"
+
+# Set your publisher upstream API key as a Cloudflare encrypted secret (NEVER commit a real key):
+#   npx wrangler secret put OTARI_API_KEY
+#
+# Then point both sites' manifests to this Worker URL with:
+#   node scripts/configure-origins.mjs --shield https://medbill-shield.pages.dev --oracle https://cms-rate-oracle.pages.dev --publisher-router https://medbill-shield-publisher-proxy.<your-subdomain>.workers.dev/v1

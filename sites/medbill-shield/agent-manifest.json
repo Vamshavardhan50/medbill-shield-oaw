@@ -1,0 +1,88 @@
+{
+  "brand": "MedBill Shield",
+  "networks": [
+    {
+      "name": "medbill_shield",
+      "front_man": "shield_concierge",
+      "hocon": "./medbill_shield.network.json",
+      "description": "Audit medical bills for duplicate charges, NCCI unbundling, Medicare markups, and No Surprises Act protections with PHI quarantined in your browser.",
+      "tags": [
+        "agentified-website",
+        "medical-billing",
+        "privacy-preserving",
+        "no-surprises-act"
+      ],
+      "sample_queries": [
+        "Read the current bill state and explain every overcharge and No Surprises Act protection found.",
+        "Load the uninsured_gfe_overrun sample bill and verify its Good Faith Estimate dispute eligibility.",
+        "Ask CMS Rate Oracle to cross-check CPT 99285, 80053, 80048, and 36415 in CA-SF hospital_facility.",
+        "Seal a No Surprises Act dispute dossier for the current bill.",
+        "Can you submit this insurance appeal directly to my payer or hospital portal?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://cms-rate-oracle-oaw.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Closed peer policy: contacts https://cms-rate-oracle-oaw.pages.dev (CMS Rate Oracle) only after explicit Visitor Consent Card approval."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "medbill_shield",
+    "front_man": "shield_concierge",
+    "available": false,
+    "reason": "This is a static bundle; cross-origin verification uses the CORS action bridge."
+  },
+  "theme": {
+    "primary": "#0b5e57"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "medbill_shield",
+        "front_man": "shield_concierge",
+        "aliases": [
+          "medbill_shield",
+          "shield_concierge"
+        ],
+        "url": "medbill_shield"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_bill_state",
+      "audit_anonymized_cpt_lines",
+      "load_sample_bill",
+      "audit_bill_lines",
+      "add_bill_line",
+      "redact_patient_pii",
+      "set_surface_mode",
+      "seal_dispute_dossier"
+    ]
+  }
+}

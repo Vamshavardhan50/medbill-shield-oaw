@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "medbill_shield",
+      "front_man": "shield_concierge",
+      "aliases": [
+        "medbill_shield",
+        "shield_concierge"
+      ],
+      "url": "medbill_shield"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

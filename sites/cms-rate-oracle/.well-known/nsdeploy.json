@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "cms_rate_oracle",
+      "front_man": "oracle_concierge",
+      "aliases": [
+        "cms_rate_oracle",
+        "oracle_concierge"
+      ],
+      "url": "cms_rate_oracle"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

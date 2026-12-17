@@ -1,0 +1,47 @@
+{
+  "name": "CMS Rate Oracle",
+  "description": "Public, zero-PII 2026 CMS Medicare MPFS/OPPS benchmark, NCCI PTP unbundling, and 45 CFR § 149 No Surprises Act statutory oracle.",
+  "url": "https://cms-rate-oracle-oaw.pages.dev/",
+  "version": "1.0.0",
+  "protocolVersion": "0.2.5",
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "skills": [
+    {
+      "id": "lookup_cpt_benchmark",
+      "name": "CPT/HCPCS Medicare Benchmark Lookup",
+      "description": "Returns GPCI-adjusted CMS MPFS/OPPS rates, MUE unit caps, and markup ratios."
+    },
+    {
+      "id": "check_ncci_unbundling",
+      "name": "CMS NCCI Unbundling Check",
+      "description": "Flags Column-1/Column-2 NCCI procedure-to-procedure bundling edits and duplicate units."
+    },
+    {
+      "id": "evaluate_nsa_protection",
+      "name": "No Surprises Act Statutory Evaluator",
+      "description": "Checks 45 CFR § 149 emergency, ancillary provider, air ambulance, and GFE $400 PPDR triggers."
+    },
+    {
+      "id": "lookup_federal_registry",
+      "name": "NIH/NLM Federal NPI & HCPCS Lookup",
+      "description": "Queries live NIH/NLM Clinical Tables CORS APIs for hospital NPI numbers and HCPCS Level II codes."
+    },
+    {
+      "id": "register_nsa_ppdr_filing",
+      "name": "Isolated PPDR Filing Confirmation Window",
+      "description": "Cross-origin WriteWindow where visitors enter confidential contact details solely on Origin B."
+    }
+  ]
+}

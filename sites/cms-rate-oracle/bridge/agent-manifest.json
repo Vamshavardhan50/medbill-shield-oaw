@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "cms_rate_oracle"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

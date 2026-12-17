@@ -1,0 +1,23 @@
+{
+  "name": "medbill-shield-oaw",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MedBill Shield & CMS Rate Oracle — Privacy-first Open Agentic Web (MVP Profile 0.3) medical bill auditor, federated statutory oracle, and reusable oaw-guard-kit.",
+  "scripts": {
+    "sync:kit": "node scripts/build-all.mjs --sync-only",
+    "origins:local": "node scripts/configure-origins.mjs --mode local",
+    "build": "node scripts/build-all.mjs",
+    "build:check": "node scripts/build-all.mjs --check",
+    "build:deploy": "node scripts/build-deploy.mjs",
+    "eval:adversarial": "node scripts/eval-adversarial.mjs",
+    "test:kit": "node --test \"packages/oaw-guard-kit/tests/*.test.mjs\"",
+    "test:oracle": "node --test \"sites/cms-rate-oracle/tests/*.test.mjs\"",
+    "test:shield": "node --test \"sites/medbill-shield/tests/*.test.mjs\"",
+    "test": "node --test \"packages/oaw-guard-kit/tests/*.test.mjs\" \"sites/cms-rate-oracle/tests/*.test.mjs\" \"sites/medbill-shield/tests/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}

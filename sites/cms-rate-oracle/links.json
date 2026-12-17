@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "cms_rate_oracle": {}
+  }
+}

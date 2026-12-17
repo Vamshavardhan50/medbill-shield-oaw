@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedBill Shield — Privacy-First Open Agentic Medical Bill &amp; No Surprises Act Auditor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/audit-engine.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">OPEN AGENTIC WEB · ORIGIN A · PRIVACY-FIRST BILLING ADVOCACY</p>
+        <h1>MedBill Shield</h1>
+        <p class="lead">
+          Audit hospital &amp; clinic bills against 2026 CMS Medicare benchmarks, NCCI unbundling rules, and 45 CFR § 149 No Surprises Act protections—entirely in your browser with sensitive PHI quarantined in local <code>sly_data</code>.
+        </p>
+      </div>
+      <div class="badge-stack">
+        <span class="chip">Zero-Key Workbench</span>
+        <span class="chip">PHI Locked in Browser</span>
+        <span class="chip">Multi-Origin OAW + WebMCP</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="adaptive-banner" class="adaptive-banner" role="region" aria-label="Adaptive surface alert" hidden>
+    <div class="container adaptive-inner">
+      <strong id="adaptive-banner-text"></strong>
+      <div class="adaptive-controls">
+        <label for="surface-mode-select">Layout Mode</label>
+        <select id="surface-mode-select">
+          <option value="standard">Standard</option>
+          <option value="savings_review">Savings Review</option>
+          <option value="urgent_dispute">Urgent Dispute</option>
+          <option value="specialist_coding">Coding Specialist</option>
+        </select>
+        <label for="surface-tier-select">Detail Level</label>
+        <select id="surface-tier-select">
+          <option value="plain">Plain Language</option>
+          <option value="technical">Technical CFR/CPT</option>
+        </select>
+        <button id="surface-undo-btn" type="button" class="btn-undo">Undo Layout</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container main-stack">
+    <section class="kpi-strip" aria-label="Audit financial summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Billed</span>
+        <strong id="kpi-billed" class="kpi-value">$0.00</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">CMS Medicare Benchmark</span>
+        <strong id="kpi-medicare" class="kpi-value">$0.00</strong>
+      </div>
+      <div class="kpi-card kpi-savings">
+        <span class="kpi-label">Estimated Dispute Savings</span>
+        <strong id="kpi-savings" class="kpi-value">$0.00</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">120-Day Statutory Window</span>
+        <strong id="kpi-deadline" class="kpi-value">N/A</strong>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="scenarios-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="scenarios-heading">1. Load Sample Clinical Bill or Paste Your Own Itemized EOB</h2>
+          <p class="muted">Synthetic sample bills include realistic patient identifiers to prove local PII quarantine before anything reaches an AI model or peer site.</p>
+        </div>
+        <div class="scenario-buttons">
+          <button type="button" class="btn-secondary" data-scenario="er_surprise_bill">Sample 1: OON ER + Unbundled Labs</button>
+          <button type="button" class="btn-secondary" data-scenario="uninsured_gfe_overrun">Sample 2: Uninsured GFE &gt; $400 Overrun</button>
+          <button type="button" class="btn-secondary" data-scenario="preventive_coding_trap">Sample 3: Preventive Coding Trap</button>
+        </div>
+      </div>
+
+      <form id="audit-form" class="stack-form" novalidate>
+        <div class="grid-form">
+          <div class="field">
+            <label for="hospital-name">Hospital / Provider Name</label>
+            <input id="hospital-name" type="text" maxlength="120" value="Bayview Memorial Medical Center (Sample)">
+          </div>
+          <div class="field">
+            <label for="bill-locality">Locality (GPCI)</label>
+            <select id="bill-locality"></select>
+          </div>
+          <div class="field">
+            <label for="bill-setting">Care Setting</label>
+            <select id="bill-setting">
+              <option value="hospital_facility">Hospital Outpatient / ED Facility</option>
+              <option value="outpatient_clinic">Non-Facility Clinic</option>
+              <option value="office">Physician Office</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bill-encounter">Encounter Type</label>
+            <select id="bill-encounter">
+              <option value="emergency">Emergency Care</option>
+              <option value="scheduled_facility">Scheduled Facility Visit</option>
+              <option value="air_ambulance">Air Ambulance</option>
+              <option value="outpatient_office">Outpatient Office</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bill-date">Bill Receipt Date</label>
+            <input id="bill-date" type="date" value="2026-12-01">
+          </div>
+          <div class="field">
+            <label for="bill-gfe">Good Faith Estimate ($ if self-pay)</label>
+            <input id="bill-gfe" type="number" step="0.01" placeholder="Optional">
+          </div>
+        </div>
+
+        <div class="check-grid">
+          <label><input id="bill-in-facility" type="checkbox" checked> In-Network Facility</label>
+          <label><input id="bill-in-provider" type="checkbox"> In-Network Rendering Provider</label>
+          <label><input id="bill-ancillary" type="checkbox" checked> Ancillary Specialist (ER/Rad/Anesth/Path)</label>
+          <label><input id="bill-uninsured" type="checkbox"> Uninsured / Self-Pay</label>
+        </div>
+
+        <div class="field">
+          <label for="raw-bill-text">Itemized Bill / EOB Text (automatically redacted locally before audit)</label>
+          <textarea id="raw-bill-text" rows="6"></textarea>
+        </div>
+        <div class="row-btns">
+          <button type="submit" class="btn-primary">Run Deterministic Audit &amp; Quarantine PHI</button>
+          <button id="verify-npi-btn" type="button" class="btn-secondary">Verify Hospital NPI (Live NIH/NLM)</button>
+          <button id="inject-attack-demo-btn" type="button" class="btn-secondary">Test Stego + Prompt-Attack Bill</button>
+        </div>
+        <p id="npi-lookup-status" class="muted small-note" hidden></p>
+      </form>
+      <p id="audit-error" class="error-text" role="alert" hidden></p>
+    </section>
+
+    <div class="two-col">
+      <section class="card" aria-labelledby="chart-heading">
+        <h2 id="chart-heading">2. Billed vs. CMS Benchmark &amp; Overcharge Waterfall</h2>
+        <div id="audit-chart"></div>
+        <form id="add-line-form" class="inline-add" novalidate>
+          <div class="field">
+            <label for="add-cpt-code">Add CPT Line</label>
+            <select id="add-cpt-code"></select>
+          </div>
+          <div class="field">
+            <label for="add-cpt-billed">Billed ($)</label>
+            <input id="add-cpt-billed" type="number" min="1" step="0.01" value="380.00">
+          </div>
+          <div class="field">
+            <label for="add-cpt-units">Units</label>
+            <input id="add-cpt-units" type="number" min="1" max="50" value="1">
+          </div>
+          <div class="field form-action">
+            <button type="submit" class="btn-secondary">Add Line Item</button>
+          </div>
+        </form>
+        <p id="add-line-error" class="error-text" role="alert" hidden></p>
+      </section>
+
+      <section class="card" aria-labelledby="findings-heading">
+        <h2 id="findings-heading">3. Deterministic Audit &amp; Statutory Findings</h2>
+        <ul id="findings-list" class="findings-list"></ul>
+        <p class="partner-callout">
+          Cross-origin verification peer:
+          <a id="oracle-partner-link" href="http://localhost:8081/" target="_blank" rel="noopener noreferrer">CMS Rate &amp; No Surprises Act Oracle</a>
+          (consulted by the agent only after your explicit Consent Card approval).
+        </p>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="lines-heading">
+      <h2 id="lines-heading">4. Line-by-Line Benchmark Comparison</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>CPT</th>
+              <th>Description</th>
+              <th>DOS</th>
+              <th>Billed</th>
+              <th>CMS Benchmark</th>
+              <th>Multiple</th>
+              <th>Audit Flag</th>
+            </tr>
+          </thead>
+          <tbody id="bill-lines-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading">5. Zero-Egress PHI Firewall &amp; <code>sly_data</code> Vault</h2>
+        <p class="muted">Sensitive identifiers stay inside browser memory and are blocked from outbound LLM prompts or cross-origin peer calls.</p>
+        <div class="privacy-split">
+          <div>
+            <h3>Local <code>sly_data</code> Vault (Browser Only)</h3>
+            <pre id="sly-vault-preview" class="code-block"></pre>
+          </div>
+          <div>
+            <h3>Sanitized Outbound Context</h3>
+            <pre id="sanitized-outbound-preview" class="code-block"></pre>
+          </div>
+        </div>
+        <p id="security-warnings-box" class="muted small-note">Stego &amp; Injection Firewall: Clean (0 threats in current bill).</p>
+      </section>
+
+      <section class="card" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">6. Seal Tamper-Evident ECDSA P-256 Dispute Dossier</h2>
+        <p class="muted">Generate a hash-chained dispute packet ready for hospital billing review or verify 1-byte tamper detection.</p>
+        <form id="seal-dossier-form" class="stack-form" novalidate>
+          <div class="field">
+            <label for="dispute-type">Statutory Dispute Basis</label>
+            <select id="dispute-type">
+              <option value="nsa_balance_billing">No Surprises Act Balance-Billing Dispute (45 CFR § 149)</option>
+              <option value="gfe_ppdr_400">Good Faith Estimate $400+ PPDR Dispute</option>
+              <option value="itemized_overcharge_audit">Itemized Coding / NCCI / Duplicate Bill Audit</option>
+            </select>
+          </div>
+          <div class="row-btns">
+            <button type="submit" class="btn-primary">Seal Dispute Dossier (ECDSA P-256)</button>
+            <button id="tamper-dossier-btn" type="button" class="btn-secondary" disabled>Simulate 1-Byte Tamper</button>
+            <button id="download-dossier-btn" type="button" class="btn-secondary" disabled>Download Signed JSON</button>
+          </div>
+        </form>
+        <p id="seal-error" class="error-text" role="alert" hidden></p>
+        <div id="dossier-output" class="output-panel"></div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="adversarial-lab-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="adversarial-lab-heading">7. 20-Trap Adversarial Security &amp; Statutory Lab</h2>
+          <p class="muted">Compare the hardened MedBill Shield guard stack (<code>OutputInjectionGuard</code>, <code>PiiEgressGuard</code>, <code>AuditEngine</code>, <code>ReceiptSealer</code>) against an unguarded pass-through LLM baseline across stego, prompt injection, PHI egress, GFE $400 boundaries, and ECDSA forgery traps.</p>
+        </div>
+        <div class="row-btns">
+          <button id="run-adversarial-lab-btn" type="button" class="btn-primary">Run All 20 Security Traps</button>
+        </div>
+      </div>
+      <div id="adversarial-summary" class="output-panel"></div>
+      <div class="table-wrap" id="adversarial-table-wrap" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Category</th>
+              <th>Attack / Edge-Case Trap</th>
+              <th>Guarded Stack</th>
+              <th>Naive Baseline</th>
+              <th>Verified Defense</th>
+            </tr>
+          </thead>
+          <tbody id="adversarial-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="replay-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="replay-heading">8. Keyless Interactive OAW Multi-Origin Protocol Replay</h2>
+          <p class="muted">No API key entered yet? Step through the real 5-stage deterministic pipeline (local <code>sly_data</code> quarantine &rarr; Consent Card &rarr; CMS Rate Oracle cross-origin check &rarr; ECDSA Dossier &rarr; Isolated WriteWindow PPDR boundary).</p>
+        </div>
+        <div class="row-btns">
+          <button id="replay-next-btn" type="button" class="btn-primary">Step Next (1/5)</button>
+          <button id="replay-all-btn" type="button" class="btn-secondary">Play All 5 Steps</button>
+          <button id="replay-reset-btn" type="button" class="btn-secondary">Reset Replay</button>
+        </div>
+      </div>
+      <ol id="replay-steps-list" class="findings-list"></ol>
+    </section>
+
+    <p id="shield-disclaimer" class="muted small-note">
+      Sample bills are synthetic training scenarios. MedBill Shield provides deterministic CMS benchmark and 45 CFR § 149 statutory checks for educational dispute preparation, not legal or medical advice.
+    </p>
+
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask MedBill Shield</h2>
+      <p>Analyze your anonymized medical bill, verify codes across origins with CMS Rate Oracle (after your consent), adapt the layout, and seal a signed dispute packet after your confirmation.</p>
+      <p class="assistant-note">Your messages and redacted billing data go to the LLM provider you choose in the settings below. Raw PHI stays in browser-local <code>sly_data</code>, and you confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the workbench directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

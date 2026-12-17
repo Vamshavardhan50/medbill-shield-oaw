@@ -1,0 +1,42 @@
+{
+  "schema": "agent-phonebook/v1",
+  "brand": "CMS Rate Oracle",
+  "siteUrl": "https://cms-rate-oracle-oaw.pages.dev/",
+  "networkUrl": "https://cms-rate-oracle-oaw.pages.dev/cms_rate_oracle",
+  "manifestUrl": "https://cms-rate-oracle-oaw.pages.dev/agent-manifest.json",
+  "agentCardUrl": "https://cms-rate-oracle-oaw.pages.dev/.well-known/agent-card.json",
+  "bridgeUrl": "https://cms-rate-oracle-oaw.pages.dev/bridge/action-bridge.html",
+  "peerPolicyMode": "closed",
+  "bridgeSummary": {
+    "publicReads": [
+      "get_oracle_catalog",
+      "lookup_cpt_benchmark",
+      "check_ncci_unbundling",
+      "evaluate_nsa_protection",
+      "lookup_federal_registry"
+    ],
+    "isolatedWriteWindows": [
+      {
+        "action": "register_nsa_ppdr_filing",
+        "effect": "irreversible",
+        "confirmsInWindow": true,
+        "allowedCallerOrigins": [
+          "https://medbill-shield-oaw.pages.dev"
+        ],
+        "piiCollectedInOriginBOnly": true
+      }
+    ]
+  },
+  "publicCorsDataSources": [
+    "https://clinicaltables.nlm.nih.gov/api/npi_org/v3/search",
+    "https://clinicaltables.nlm.nih.gov/api/hcpcs/v3/search"
+  ],
+  "partners": [
+    {
+      "brand": "MedBill Shield",
+      "origin": "https://medbill-shield-oaw.pages.dev",
+      "networkUrl": "https://medbill-shield-oaw.pages.dev/medbill_shield",
+      "relationship": "authorized_ppdr_window_caller"
+    }
+  ]
+}

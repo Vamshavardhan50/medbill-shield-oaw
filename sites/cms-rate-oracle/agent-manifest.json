@@ -1,0 +1,85 @@
+{
+  "brand": "CMS Rate Oracle",
+  "networks": [
+    {
+      "name": "cms_rate_oracle",
+      "front_man": "oracle_concierge",
+      "hocon": "./cms_rate_oracle.network.json",
+      "description": "Look up 2026 CMS Medicare fee benchmarks, NCCI unbundling edits, and 45 CFR § 149 No Surprises Act rules in your browser.",
+      "tags": [
+        "agentified-website",
+        "healthcare-pricing",
+        "cms-benchmarks",
+        "no-surprises-act"
+      ],
+      "sample_queries": [
+        "What is the CMS Medicare hospital facility rate for CPT 99285 in CA-SF if the hospital billed $4,850?",
+        "Check CPT codes 99285, 80053, 80048, and 36415 on the same encounter for NCCI unbundling conflicts.",
+        "I had an out-of-network emergency visit on 2026-12-01. Does the No Surprises Act protect me?",
+        "Seal a benchmark attestation for CPT 99285 in CA-SF hospital_facility for ER billing audit.",
+        "Can you submit an insurance appeal or store my personal patient medical records?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local oracle actions only; read-only bridge shares public non-PII benchmarks with any caller."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "cms_rate_oracle",
+    "front_man": "oracle_concierge",
+    "available": false,
+    "reason": "This is a static bundle; cross-site calls use the CORS-enabled action bridge."
+  },
+  "theme": {
+    "primary": "#0b5e57"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "cms_rate_oracle",
+        "front_man": "oracle_concierge",
+        "aliases": [
+          "cms_rate_oracle",
+          "oracle_concierge"
+        ],
+        "url": "cms_rate_oracle"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_oracle_catalog",
+      "lookup_cpt_benchmark",
+      "check_ncci_unbundling",
+      "evaluate_nsa_protection",
+      "lookup_federal_registry",
+      "seal_benchmark_attestation",
+      "register_nsa_ppdr_filing"
+    ]
+  }
+}
