@@ -26,20 +26,20 @@ export function renderAuditChart(container, audit) {
   }
 
   const bars = [
-    { label: "Total Billed", cents: audit.totalBilledCents, color: "#9f1239" },
-    { label: "CMS Benchmark", cents: audit.totalMedicareCents, color: "#0b5e57" },
+    { label: "Total Billed", cents: audit.totalBilledCents, color: "#a61b2b" },
+    { label: "CMS Reference", cents: audit.totalMedicareCents, color: "#0d5c55" },
     { label: "NCCI + Dup Errors", cents: audit.ncciSavingsCents + audit.duplicateSavingsCents, color: "#b45309" },
-    { label: "Est. Dispute Savings", cents: audit.estimatedOverchargeCents, color: "#1d4ed8" },
-    { label: "Fair Target", cents: audit.fairTargetCents, color: "#0f2233" },
+    { label: "Est. Dispute Recovery", cents: audit.estimatedOverchargeCents, color: "#1d4ed8" },
+    { label: "Fair Target", cents: audit.fairTargetCents, color: "#1e293b" },
   ];
 
   const maxCents = Math.max(100, ...bars.map((b) => b.cents));
   const width = 640;
-  const height = 220;
-  const labelWidth = 152;
-  const maxBarWidth = 340;
-  const rowH = 34;
-  const startY = 22;
+  const height = 216;
+  const labelWidth = 158;
+  const maxBarWidth = 344;
+  const rowH = 38;
+  const startY = 18;
 
   const svg = svgEl("svg", {
     viewBox: `0 0 ${width} ${height}`,
@@ -48,12 +48,24 @@ export function renderAuditChart(container, audit) {
     class: "audit-svg-chart",
   });
 
+  // Subtle vertical baseline at zero
+  svg.append(
+    svgEl("line", {
+      x1: labelWidth,
+      y1: 10,
+      x2: labelWidth,
+      y2: height - 12,
+      stroke: "#d0d7de",
+      "stroke-width": 1,
+    })
+  );
+
   bars.forEach((bar, i) => {
     const y = startY + i * rowH;
     const barW = Math.max(4, Math.round((bar.cents / maxCents) * maxBarWidth));
 
     svg.append(
-      svgEl("text", { x: 8, y: y + 17, fill: "#111d2b", "font-size": "12", "font-weight": "600" }, bar.label)
+      svgEl("text", { x: 4, y: y + 17, fill: "#141c24", "font-size": "12", "font-weight": "600" }, bar.label)
     );
     svg.append(
       svgEl("rect", {
@@ -61,8 +73,8 @@ export function renderAuditChart(container, audit) {
         y: y + 4,
         width: maxBarWidth,
         height: 18,
-        rx: 4,
-        fill: "#edf2f5",
+        rx: 3,
+        fill: "#f1f3f5",
       })
     );
     svg.append(
@@ -71,14 +83,21 @@ export function renderAuditChart(container, audit) {
         y: y + 4,
         width: barW,
         height: 18,
-        rx: 4,
+        rx: 3,
         fill: bar.color,
       })
     );
     svg.append(
       svgEl(
         "text",
-        { x: labelWidth + maxBarWidth + 12, y: y + 17, fill: "#111d2b", "font-size": "12", "font-weight": "700" },
+        {
+          x: labelWidth + maxBarWidth + 14,
+          y: y + 17,
+          fill: "#141c24",
+          "font-size": "12",
+          "font-weight": "700",
+          style: "font-variant-numeric: tabular-nums;",
+        },
         formatUsd(bar.cents)
       )
     );

@@ -326,9 +326,9 @@ class ShieldWorkbenchController {
           el("td", line.code, "mono"),
           el("td", line.description),
           el("td", line.dateOfService, "mono"),
-          el("td", line.billedFormatted, "mono"),
-          el("td", line.medicareFormatted, "mono"),
-          el("td", line.markupMultiple !== null ? `${line.markupMultiple}x` : "—", "mono"),
+          el("td", line.billedFormatted, "mono num"),
+          el("td", line.medicareFormatted, "mono num"),
+          el("td", line.markupMultiple !== null ? `${line.markupMultiple}x` : "—", "mono num"),
           el("td", line.flag.replace("_", " ").toUpperCase(), "flag-cell")
         );
         return tr;

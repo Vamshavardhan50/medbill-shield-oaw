@@ -3,35 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CMS Rate Oracle — Open Agentic Web Medicare &amp; No Surprises Act Peer</title>
+  <title>CMS Rate Oracle — CY 2026 Medicare &amp; No Surprises Act Reference</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/oracle-engine.js"></script>
   <script type="module" src="js/app.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div>
-        <p class="eyebrow">OPEN AGENTIC WEB · ORIGIN B PUBLIC ORACLE · MVP PROFILE 0.3</p>
-        <h1>CMS Rate &amp; No Surprises Act Oracle</h1>
-        <p id="oracle-scope-note" class="lead">
-          Deterministic 2026 CMS Medicare MPFS/OPPS benchmark lookup, NCCI unbundling checker, and 45 CFR § 149 statutory oracle. Zero patient PII accepted; public read-only action bridge open to all agent sites.
-        </p>
-      </div>
-      <div class="badge-stack">
-        <span class="chip">Zero-Key Workbench</span>
-        <span class="chip">Bridge: callerOrigins ["*"]</span>
-        <span class="chip">WebMCP + A2A Ready</span>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-lockup" href="#top" id="top">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="18" rx="4" fill="#0d5c55"/>
+          <path d="M6.5 15.5V9h2v6.5h-2zm4.5 0V7h2v8.5h-2zm4.5 0v-4.5h2v4.5h-2z" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">CMS Rate Oracle</span>
+      </a>
+      <nav class="topnav" aria-label="Oracle sections">
+        <a href="#lookup-heading">CPT Benchmarks</a>
+        <a href="#ncci-heading">NCCI Edits</a>
+        <a href="#nsa-heading">No Surprises Act</a>
+        <a href="#nlm-heading">NIH/NLM Lookup</a>
+        <a href="#attest-heading">Attestation</a>
+        <a href="#assistant-heading">Assistant</a>
+      </nav>
+      <div class="status-meta">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Zero PII · Public Action Bridge</span>
       </div>
     </div>
   </header>
+
+  <section class="hero-band">
+    <div class="container hero-grid">
+      <div>
+        <p class="section-kicker">Federal Pricing Reference · Open Agentic Web Origin B</p>
+        <h1>CY 2026 Medicare Benchmarks &amp; Statutory Verification</h1>
+        <p id="oracle-scope-note" class="lead">
+          Deterministic 2026 CMS Medicare MPFS/OPPS benchmark lookup, NCCI unbundling checker, live NIH/NLM CORS lookups, and 45 CFR § 149 statutory oracle. Zero patient PII accepted; public read-only action bridge open to all agent sites.
+        </p>
+      </div>
+      <aside class="hero-facts" aria-label="Federation interface summary">
+        <div class="fact-row">
+          <span class="fact-key">Public Bridge Reads</span>
+          <strong class="fact-val">5 Actions (<code>callerOrigins: ["*"]</code>)</strong>
+        </div>
+        <div class="fact-row">
+          <span class="fact-key">Isolated WriteWindow</span>
+          <strong class="fact-val">PPDR Filing (Origin A Only)</strong>
+        </div>
+        <div class="fact-row">
+          <span class="fact-key">Live Federal API</span>
+          <strong class="fact-val">NIH/NLM Clinical Tables CORS</strong>
+        </div>
+        <div class="fact-row">
+          <span class="fact-key">Interop Standards</span>
+          <strong class="fact-val">OAW 0.3 + WebMCP + A2A Card</strong>
+        </div>
+      </aside>
+    </div>
+  </section>
 
   <main class="container main-stack">
     <section class="card" aria-labelledby="lookup-heading">
       <div class="card-head">
         <div>
-          <h2 id="lookup-heading">1. CPT / HCPCS Medicare Benchmark &amp; Markup Lookup</h2>
+          <h2 id="lookup-heading">CPT / HCPCS Medicare Benchmark &amp; Markup Lookup</h2>
           <p class="muted">Compare billed hospital or clinic amounts against GPCI-adjusted CMS Medicare benchmarks and MUE unit caps.</p>
         </div>
       </div>
@@ -70,19 +107,21 @@
 
     <div class="two-col">
       <section class="card" aria-labelledby="ncci-heading">
-        <h2 id="ncci-heading">2. CMS NCCI Unbundling &amp; MUE Checker</h2>
-        <p class="muted">Paste comma- or space-separated CPT codes from one date of service to flag mutually exclusive Column-1 / Column-2 edits.</p>
+        <h2 id="ncci-heading">CMS NCCI Unbundling &amp; MUE Checker</h2>
+        <p class="muted">Check comma- or space-separated CPT codes from one date of service for mutually exclusive Column-1 / Column-2 edits.</p>
         <form id="ncci-form" class="stack-form" novalidate>
           <label for="ncci-codes">CPT / HCPCS Codes on Same Encounter</label>
           <input id="ncci-codes" name="codes" type="text" value="99285, 80053, 80048, 36415">
-          <button type="submit" class="btn-primary">Check NCCI Edits</button>
+          <div>
+            <button type="submit" class="btn-primary">Check NCCI Edits</button>
+          </div>
         </form>
         <p id="ncci-error" class="error-text" role="alert" hidden></p>
         <div id="ncci-output" class="output-panel"></div>
       </section>
 
       <section class="card" aria-labelledby="nsa-heading">
-        <h2 id="nsa-heading">3. No Surprises Act (45 CFR § 149) &amp; GFE Evaluator</h2>
+        <h2 id="nsa-heading">No Surprises Act (45 CFR § 149) &amp; GFE Evaluator</h2>
         <form id="nsa-form" class="stack-form" novalidate>
           <div class="field">
             <label for="nsa-encounter">Encounter Type</label>
@@ -114,7 +153,9 @@
               <input id="nsa-bill-date" type="date" value="2026-12-01">
             </div>
           </div>
-          <button type="submit" class="btn-primary">Evaluate Statutory Protection</button>
+          <div>
+            <button type="submit" class="btn-primary">Evaluate Statutory Protection</button>
+          </div>
         </form>
         <p id="nsa-error" class="error-text" role="alert" hidden></p>
         <div id="nsa-output" class="output-panel"></div>
@@ -124,8 +165,8 @@
     <section class="card" aria-labelledby="nlm-heading">
       <div class="card-head">
         <div>
-          <h2 id="nlm-heading">3b. Live NIH/NLM NPI Hospital &amp; Federal HCPCS Lookup</h2>
-          <p class="muted">Direct browser-to-government CORS lookup against <span class="mono">clinicaltables.nlm.nih.gov</span> (with deterministic offline fallback) — zero API key or PII required.</p>
+          <h2 id="nlm-heading">Live NIH/NLM NPI Hospital &amp; Federal HCPCS Lookup</h2>
+          <p class="muted">Direct browser-to-government CORS query against <span class="mono">clinicaltables.nlm.nih.gov</span> (with deterministic offline fallback) — zero API key or PII required.</p>
         </div>
       </div>
       <form id="nlm-form" class="grid-form" novalidate>
@@ -150,7 +191,7 @@
     </section>
 
     <section class="card" aria-labelledby="attest-heading">
-      <h2 id="attest-heading">4. Seal Cryptographic CMS Benchmark Attestation</h2>
+      <h2 id="attest-heading">Seal Cryptographic CMS Benchmark Attestation</h2>
       <p class="muted">Create an ECDSA P-256 + SHA-256 verifiable reference receipt or test 1-byte tamper detection.</p>
       <form id="attest-form" class="grid-form" novalidate>
         <div class="field">
@@ -185,15 +226,15 @@
     <section class="card" aria-labelledby="schedule-heading">
       <h2 id="schedule-heading">Published Reference Schedule Sample (Top 12 Codes)</h2>
       <div class="table-wrap">
-        <table>
+        <table class="ledger-table">
           <thead>
             <tr>
               <th>Code</th>
               <th>Category</th>
               <th>Description</th>
-              <th>MPFS Non-Facility</th>
-              <th>Hospital APC</th>
-              <th>MUE Cap</th>
+              <th class="num">MPFS Non-Facility</th>
+              <th class="num">Hospital APC</th>
+              <th class="num">MUE Cap</th>
             </tr>
           </thead>
           <tbody id="oracle-table-body"></tbody>
@@ -207,7 +248,7 @@
     <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading">Ask CMS Rate Oracle</h2>
       <p>Query 2026 Medicare fee benchmarks, NCCI bundling rules, or No Surprises Act protections, or seal a signed reference attestation in your browser.</p>
-      <p class="assistant-note">Your messages and this page's benchmark data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p class="assistant-note">Your messages and this page's benchmark data go to the LLM provider you choose in settings below. You confirm anything that cannot be undone before it happens.</p>
       <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the oracle directly.</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
