@@ -370,6 +370,11 @@ body > dialog button { margin-right: 8px; }
 .assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
 
+.byok-helper { margin: 12px 0 4px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px; background: #fafbfc; display: grid; gap: 8px; }
+.byok-helper-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font-size: 0.88rem; }
+.btn-compact { padding: 6px 10px; font-size: 0.82rem; }
+.byok-helper .is-active { border-color: var(--accent, #0f4c81); background: #eef5fb; color: var(--accent, #0f4c81); font-weight: 600; }
+
 @media (max-width: 900px) {
   .hero-grid, .workspace-grid, .two-col, .kpi-strip, .inline-add, .assistant-panels { grid-template-columns: 1fr; }
   .kpi-card { border-right: none; border-bottom: 1px solid var(--border); }

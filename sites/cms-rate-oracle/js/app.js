@@ -1,5 +1,5 @@
 import { OracleApp, formatUsd } from "./oracle-engine.js";
-import { ReceiptSealer } from "../lib/oaw-guard-kit/index.mjs";
+import { ByokPresetHelper, ReceiptSealer } from "../lib/oaw-guard-kit/index.mjs";
 
 function el(tag, text = "", className = "") {
   const node = document.createElement(tag);
@@ -415,4 +415,5 @@ class OracleWorkbenchController {
 
 if (typeof window !== "undefined") {
   new OracleWorkbenchController().mount();
+  ByokPresetHelper.mount(document);
 }

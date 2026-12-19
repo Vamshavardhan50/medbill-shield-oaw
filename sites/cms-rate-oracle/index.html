@@ -250,6 +250,18 @@
       <p>Query 2026 Medicare fee benchmarks, NCCI bundling rules, or No Surprises Act protections, or seal a signed reference attestation in your browser.</p>
       <p class="assistant-note">Your messages and this page's benchmark data go to the LLM provider you choose in settings below. You confirm anything that cannot be undone before it happens.</p>
       <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the oracle directly.</p>
+      <div class="byok-helper" aria-label="Compatible BYOK model presets">
+        <div class="byok-helper-head">
+          <strong>Compatible BYOK Presets</strong>
+          <span id="byok-helper-status" class="muted">Default auto-detected preview models (such as <code>models/gemini-3.8-flash</code> or <code>gpt-5.5</code>) may not be enabled on every key. Click a verified endpoint below before clicking <em>Save and start</em>.</span>
+        </div>
+        <div class="row-btns">
+          <button type="button" class="btn-secondary btn-compact" data-byok-preset="gemini">Google Gemini (gemini-2.5-flash)</button>
+          <button type="button" class="btn-secondary btn-compact" data-byok-preset="openai">OpenAI (gpt-4o-mini)</button>
+          <button type="button" class="btn-secondary btn-compact" data-byok-preset="openrouter">OpenRouter (openrouter/auto)</button>
+          <button type="button" class="btn-secondary btn-compact" data-byok-preset="groq">Groq (llama-3.3-70b-versatile)</button>
+        </div>
+      </div>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <div class="assistant-panels">

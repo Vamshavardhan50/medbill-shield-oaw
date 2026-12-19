@@ -326,6 +326,18 @@
       <p>Analyze your anonymized bill, verify codes across origins with CMS Rate Oracle (after consent), adapt the workspace, and seal a signed dispute packet behind explicit confirmation.</p>
       <p class="assistant-note">Your chat messages and redacted billing summaries go solely to the LLM provider selected in settings below. Raw PHI remains in browser-local <code>sly_data</code>.</p>
       <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the workbench directly.</p>
+      <div class="byok-helper" aria-label="Compatible BYOK model presets">
+        <div class="byok-helper-head">
+          <strong>Compatible BYOK Presets</strong>
+          <span id="byok-helper-status" class="muted">Default auto-detected preview models (such as <code>models/gemini-3.8-flash</code> or <code>gpt-5.5</code>) may not be enabled on every key. Click a verified endpoint below before clicking <em>Save and start</em>.</span>
+        </div>
+        <div class="row-btns">
+          <button type="button" class="btn-secondary btn-compact" data-byok-preset="gemini">Google Gemini (gemini-2.5-flash)</button>
+          <button type="button" class="btn-secondary btn-compact" data-byok-preset="openai">OpenAI (gpt-4o-mini)</button>
+          <button type="button" class="btn-secondary btn-compact" data-byok-preset="openrouter">OpenRouter (openrouter/auto)</button>
+          <button type="button" class="btn-secondary btn-compact" data-byok-preset="groq">Groq (llama-3.3-70b-versatile)</button>
+        </div>
+      </div>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <div class="assistant-panels">

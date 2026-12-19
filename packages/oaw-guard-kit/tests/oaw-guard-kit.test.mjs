@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   AdaptiveSurface,
+  ByokPresetHelper,
   DualActionBridge,
   OutputInjectionGuard,
   PiiEgressGuard,
@@ -206,4 +207,19 @@ test("OutputInjectionGuard strips BiDi/Tag stego, blocks indirect prompt injecti
     }
   );
   assert.equal(outClean.ok, true);
+});
+
+test("ByokPresetHelper matches provider key prefixes and recognizes active #ns-in-use states", () => {
+  const gemini = ByokPresetHelper.getPreset("gemini");
+  const openai = ByokPresetHelper.getPreset("openai");
+  const openrouter = ByokPresetHelper.getPreset("openrouter");
+  assert.equal(gemini.model, "gemini-2.5-flash");
+  assert.equal(ByokPresetHelper.matchesPresetKey(gemini, "AIzaSyDemoKey123456"), true);
+  assert.equal(ByokPresetHelper.matchesPresetKey(openai, "sk-proj-abc123"), true);
+  assert.equal(ByokPresetHelper.matchesPresetKey(openai, "sk-or-v1-abc123"), false);
+  assert.equal(ByokPresetHelper.matchesPresetKey(openrouter, "sk-or-v1-abc123"), true);
+
+  assert.equal(ByokPresetHelper.isActiveInUseText("In use: no key yet"), false);
+  assert.equal(ByokPresetHelper.isActiveInUseText("In use: the demo mock, no real model"), false);
+  assert.equal(ByokPresetHelper.isActiveInUseText("In use: Google · gemini-2.5-flash · ••••56"), true);
 });
