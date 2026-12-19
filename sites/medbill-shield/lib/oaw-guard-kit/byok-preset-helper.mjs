@@ -140,6 +140,7 @@ export class ByokPresetHelper {
 
     let activePreset = null;
     let attachedKeyEl = null;
+    let appliedPendingPreset = false;
 
     const attachKeyListener = () => {
       const keyEl = appRoot.querySelector("#ns-key");
@@ -147,6 +148,9 @@ export class ByokPresetHelper {
         return;
       }
       attachedKeyEl = keyEl;
+      if (activePreset && !appliedPendingPreset) {
+        appliedPendingPreset = ByokPresetHelper.applyPreset(rootDoc, activePreset);
+      }
       keyEl.addEventListener("input", () => {
         if (activePreset && ByokPresetHelper.matchesPresetKey(activePreset, keyEl.value)) {
           queueMicrotask(() => ByokPresetHelper.applyPreset(rootDoc, activePreset));
@@ -161,11 +165,12 @@ export class ByokPresetHelper {
           return;
         }
         activePreset = preset;
+        appliedPendingPreset = false;
         for (const other of buttons) {
           other.classList.toggle("is-active", other === btn);
         }
         attachKeyListener();
-        ByokPresetHelper.applyPreset(rootDoc, preset);
+        appliedPendingPreset = ByokPresetHelper.applyPreset(rootDoc, preset);
       });
     }
 
