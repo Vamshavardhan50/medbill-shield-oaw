@@ -189,19 +189,36 @@ async function updateOriginConfig() {
     ];
   });
 
-  // 6. Update _headers default-src 'self' CSP line on medbill-shield (keeping sandbox-worker CSP untouched)
+  // 6. Update strict page-level CSP in _headers on both sites (keeping sandbox-worker CSP untouched).
   const extraRouterOrigin = cfg.publisherRouter ? ` ${new URL(cfg.publisherRouter).origin}` : "";
-  const cspLine =
-    `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; ` +
-    `img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' ${oracleOrigin}${extraRouterOrigin} https://clinicaltables.nlm.nih.gov https://otari.ai https://api.otari.ai https://eu.api.otari.ai ` +
+  const commonConnectSrc =
+    `https://clinicaltables.nlm.nih.gov https://otari.ai https://api.otari.ai https://eu.api.otari.ai ` +
     `https://openrouter.ai https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com ` +
     `https://router.huggingface.co https://api.groq.com https://api.mistral.ai https://api.deepseek.com https://api.x.ai ` +
-    `https://api.together.xyz https://api.fireworks.ai http://127.0.0.1:11434 http://127.0.0.1:4000; ` +
+    `https://api.together.xyz https://api.fireworks.ai http://127.0.0.1:11434 http://127.0.0.1:4000`;
+  const shieldCspLine =
+    `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; ` +
+    `img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' ${oracleOrigin}${extraRouterOrigin} ${commonConnectSrc}; ` +
     `frame-src 'self' ${oracleOrigin}; object-src 'none'; base-uri 'self';`;
-  const headersPath = path.join(ROOT, "sites/medbill-shield/_headers");
-  let headers = await readFile(headersPath, "utf8");
-  headers = headers.replace(/^\s*Content-Security-Policy:\s*default-src 'self'.*$/m, `  ${cspLine}`);
-  await writeFile(headersPath, headers, "utf8");
+  const oracleCspLine =
+    `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; ` +
+    `img-src 'self' data:; worker-src 'self' blob:; connect-src 'self'${extraRouterOrigin} ${commonConnectSrc}; ` +
+    `object-src 'none'; base-uri 'self';`;
+
+  const upsertPageCsp = async (relPath, cspLine) => {
+    const headersPath = path.join(ROOT, relPath);
+    let headers = await readFile(headersPath, "utf8");
+    const ruleRegex = /^\s*Content-Security-Policy:\s*default-src 'self'.*$/m;
+    if (ruleRegex.test(headers)) {
+      headers = headers.replace(ruleRegex, `  ${cspLine}`);
+    } else {
+      headers = `${headers.trimEnd()}\n/*\n  ${cspLine}\n`;
+    }
+    await writeFile(headersPath, headers, "utf8");
+  };
+
+  await upsertPageCsp("sites/medbill-shield/_headers", shieldCspLine);
+  await upsertPageCsp("sites/cms-rate-oracle/_headers", oracleCspLine);
 
   console.log(`Configured origins (${cfg.modeLabel}):`);
   console.log(`  MedBill Shield (Origin A): ${shieldOrigin}`);

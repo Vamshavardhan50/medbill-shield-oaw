@@ -451,3 +451,20 @@ test("assistant HTML section, dialog words, and needsKey behavior are valid", as
     false
   );
 });
+
+test("bridge schema uses integer maximum and _headers includes strict page CSP without blocking framing", async () => {
+  const { registerActions: registerBridge } = await import("../bridge/bridge-actions.js");
+  const bridgeDefs = [];
+  registerBridge({ register: (def) => bridgeDefs.push(def) });
+  const nlmBridge = bridgeDefs.find((d) => d.name === "lookup_federal_registry");
+  assert.ok(nlmBridge);
+  assert.equal(nlmBridge.inputSchema.properties.maxList.maximum, 10);
+  assert.equal(nlmBridge.inputSchema.properties.maxList.maxLength, undefined);
+
+  const headers = await readFile(new URL("../_headers", import.meta.url), "utf8");
+  assert.ok(headers.includes("default-src 'self'"));
+  assert.ok(headers.includes("https://otari.ai"));
+  assert.ok(headers.includes("https://clinicaltables.nlm.nih.gov"));
+  assert.ok(!headers.includes("frame-ancestors 'none'"));
+  assert.ok(!headers.includes("X-Frame-Options"));
+});

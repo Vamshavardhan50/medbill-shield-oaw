@@ -141,7 +141,7 @@ class OracleBridgeActions {
         properties: {
           registryType: { type: "string", enum: ["npi_org", "hcpcs"] },
           query: { type: "string", minLength: 2, maxLength: 100 },
-          maxList: { type: "integer", minimum: 1, maxLength: 10 },
+          maxList: { type: "integer", minimum: 1, maximum: 10 },
         },
       },
       execute: (args) => new OracleEngine().lookupFederalRegistry(args),
