@@ -10,11 +10,13 @@
     "build": "node scripts/build-all.mjs",
     "build:check": "node scripts/build-all.mjs --check",
     "build:deploy": "node scripts/build-deploy.mjs",
+    "build:mcp": "node scripts/build-mcp-worker.mjs",
     "eval:adversarial": "node scripts/eval-adversarial.mjs",
     "test:kit": "node --test \"packages/oaw-guard-kit/tests/*.test.mjs\"",
     "test:oracle": "node --test \"sites/cms-rate-oracle/tests/*.test.mjs\"",
     "test:shield": "node --test \"sites/medbill-shield/tests/*.test.mjs\"",
-    "test": "node --test \"packages/oaw-guard-kit/tests/*.test.mjs\" \"sites/cms-rate-oracle/tests/*.test.mjs\" \"sites/medbill-shield/tests/*.test.mjs\""
+    "test:mcp": "node --test \"workers/cms-oracle-mcp/tests/*.test.mjs\"",
+    "test": "node --test \"packages/oaw-guard-kit/tests/*.test.mjs\" \"sites/cms-rate-oracle/tests/*.test.mjs\" \"sites/medbill-shield/tests/*.test.mjs\" \"workers/cms-oracle-mcp/tests/*.test.mjs\""
   },
   "engines": {
     "node": ">=22.0.0"
